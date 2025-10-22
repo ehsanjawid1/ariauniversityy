@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>حیات دبی استور - فروشگاه تخصصی موبایل و لوازم جانبی موبایل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --primary: #490073;
+            --secondary: #ff006e;
+            --accent: #8338ec;
+            --dark: #0f172a;
+            --light: #f8f9fa;
+            --success: #4cc9f0;
+            --warning: #ffbe0b;
+            --gray: #005a39;
+            --bg-gradient: linear-gradient(135deg, #3a86ff 0%, #8338ec 100%);
+            --whatsapp: rgb(0, 18, 211);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            color: #222;
+            background: #f5f7ff;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--bg-gradient);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .15);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .3));
+        }
+
+        .logo h1 {
+            margin: 0;
+            font-size: 1.3rem;
+            letter-spacing: .3px;
+        }
+
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu li {
+            margin: 0 4px;
+        }
+
+        .nav-menu a {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            transition: .25s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255, 255, 255, .18);
+            transform: translateY(-2px);
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            text-decoration: none;
+            position: relative;
+            transition: .25s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, .22);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            background: #ff4d4f;
+            color: #fff;
+            font-size: .7rem;
+            font-weight: 800;
+            border-radius: 999px;
+            padding: 1px 5px;
+            min-width: 16px;
+            text-align: center;
+        }
+
+        .admin-login-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .admin-login-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            width: 38px;
+            height: 38px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .15);
+            cursor: pointer;
+        }
+
+        .hamburger i {
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: #1e293b;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            padding: 8px;
+            margin: 0;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 12px;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .mobile-menu a:hover {
+            background: rgba(255, 255, 255, .08);
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .75);
+            z-index: 1100;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 60px;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .search-container {
+            background: #fff;
+            width: 95%;
+            max-width: 680px;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, .25);
+        }
+
+        .search-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .close-btn {
+            cursor: pointer;
+            font-size: 1.8rem;
+            line-height: 1;
+        }
+
+        .search-box {
+            display: flex;
+            margin: 10px 0 16px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 14px;
+            border: 2px solid var(--primary);
+            border-radius: 999px 0 0 999px;
+            font-size: 1rem;
+        }
+
+        .search-box button {
+            border: none;
+            padding: 0 18px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 0 999px 999px 0;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .search-results {
+            max-height: 360px;
+            overflow: auto;
+            border-top: 1px dashed #e5e7eb;
+            padding-top: 10px;
+        }
+
+        .search-item {
+            display: grid;
+            grid-template-columns: 60px 1fr auto;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 6px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .search-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .search-item h4 {
+            margin: 0 0 6px 0;
+            font-size: 0.95rem;
+        }
+
+        .search-item .mini {
+            color: var(--gray);
+            font-size: .8rem;
+        }
+
+        .cart-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            background: #fff;
+            z-index: 1200;
+            flex-direction: column;
+        }
+
+        .cart-modal.active {
+            display: flex;
+        }
+
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            background: var(--bg-gradient);
+            color: #fff;
+        }
+
+        .cart-items {
+            padding: 16px;
+            flex: 1;
+            overflow: auto;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 70px 1fr auto;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+            align-items: center;
+        }
+
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .item-quantity {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .remove-item {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: #ef4444;
+        }
+
+        .cart-total {
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 14px 16px;
+        }
+
+        .cart-total .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 6px 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 999px;
+            background: var(--secondary);
+            color: #fff;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .25s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+
+        .btn.secondary {
+            background: var(--primary);
+        }
+
+        .btn.whatsapp {
+            background: var(--whatsapp);
+        }
+
+        .btn.block {
+            width: 100%;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .hero-slider {
+            margin: 16px 0;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 360px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, .15);
+        }
+
+        .slide {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            color: #fff;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .slide::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(75deg, rgba(58, 134, 255, .82) 0%, rgba(131, 56, 236, .7) 100%);
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+        }
+
+        .slide h2 {
+            margin: 0 0 10px;
+            font-size: 1.8rem;
+        }
+
+        .slide p {
+            margin: 0 0 16px;
+            font-size: 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 32px 0 20px;
+        }
+
+        .section-title h2 {
+            display: inline-block;
+            font-size: 1.6rem;
+            color: var(--dark);
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 70px;
+            height: 3px;
+            background: var(--bg-gradient);
+            border-radius: 3px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+        }
+
+        .product-card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, .08);
+            transition: .3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, .12);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--secondary);
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: .75rem;
+            z-index: 2;
+        }
+
+        .product-image {
+            height: 160px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-color: #f8fafc;
+        }
+
+        .product-info {
+            padding: 12px;
+        }
+
+        .product-title {
+            margin: 0 0 8px;
+            font-size: 0.95rem;
+            color: var(--dark);
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .product-specs {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 10px;
+            color: var(--gray);
+            font-size: .85rem;
+            display: none;
+        }
+
+        .product-specs li {
+            margin: 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .product-specs i {
+            color: var(--primary);
+            font-size: 0.8rem;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 6px;
+            padding-top: 8px;
+            border-top: 1px dashed #e2e8f0;
+        }
+
+        .price-afg {
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .price-usd {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .product-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .price-info {
+            text-align: center;
+            padding: 10px;
+            color: var(--primary);
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 14px;
+            margin: 28px 0;
+        }
+
+        .category-card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 14px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, .08);
+            text-align: center;
+            padding: 16px 12px;
+            transition: .3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .category-card h3 {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .checkout-form {
+            display: none;
+            background: #fff;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .1);
+            margin: 24px 0;
+        }
+
+        .checkout-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: .2s ease;
+            background: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        footer {
+            background: #0b1220;
+            color: #e2e8f0;
+            margin-top: 48px;
+            position: relative;
+        }
+
+        footer .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            padding: 32px 0 14px;
+        }
+
+        .footer-column h3 {
+            margin: 0 0 12px;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .footer-column li {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-column a:hover {
+            color: #fff;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .08);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 14px 0 24px;
+            font-size: .85rem;
+            color: #94a3b8;
+        }
+
+        .filter-section {
+            background: #fff;
+            padding: 16px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .05);
+        }
+
+        .filter-title {
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 1.1rem;
+        }
+
+        .filter-group {
+            margin-bottom: 12px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .price-range {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .price-range input {
+            flex: 1;
+        }
+
+        /* پنل ادمین - بهینه‌شده برای موبایل */
+        #adminPanel {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #1a1a1a;
+            z-index: 9999;
+            padding: 16px;
+            overflow: auto;
+            flex-direction: column;
+            gap: 10px;
+            color: white;
+        }
+
+        #adminPanel h2 {
+            margin-top: 0;
+            font-size: 1.4rem;
+            color: white;
+            text-align: center;
+        }
+
+        #adminPanel label {
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: white;
+        }
+
+        #adminPanel input,
+        #adminPanel textarea,
+        #adminPanel select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            background: #2d2d2d;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .admin-product {
+            border: 1px solid #444;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: #2d2d2d;
+        }
+
+        /* استایل‌های جدید برای پنل ادمین - بهینه برای موبایل */
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #444;
+            padding-bottom: 10px;
+        }
+
+        .admin-tab {
+            padding: 8px 12px;
+            background: #2d2d2d;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            color: white;
+            border: none;
+        }
+
+        .admin-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.8rem;
+            background: #2d2d2d;
+            color: white;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            border: 1px solid #444;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .admin-table th {
+            background-color: #333;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .admin-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .admin-form {
+            background: #2d2d2d;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            border: 1px solid #444;
+        }
+
+        .admin-form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .admin-form-row>* {
+            flex: 1;
+        }
+
+        .stock-low {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .order-status {
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #e2bce2;
+            color: #000000;
+        }
+
+        .status-processing {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* تب‌های محصولات */
+        .products-tabs {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            border-bottom: 2px solid #0053c0;
+        }
+
+        .product-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .product-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .products-section {
+            display: none;
+        }
+
+        .products-section.active {
+            display: block;
+        }
+
+        .text-3d {
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow:
+                1px 1px 0 #999,
+                2px 2px 0 #888,
+                3px 3px 0 #777,
+                4px 4px 0 #666,
+                5px 5px 5px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .link-3d {
+            font-weight: bold;
+            color: #ffffff;
+            text-decoration: none;
+            text-shadow:
+                1px 1px 0 #999,
+                2px 2px 0 #888,
+                3px 3px 0 #777,
+                4px 4px 5px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .link-3d:hover {
+            text-shadow:
+                2px 2px 0 #999,
+                3px 3px 0 #888,
+                4px 4px 0 #777,
+                5px 5px 8px rgba(0, 0, 0, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* رسپانسیو برای دسکتاپ */
+        @media (min-width: 768px) {
+            .logo h1 {
+                font-size: 1.6rem;
+            }
+
+            .logo img {
+                height: 48px;
+            }
+
+            .nav-menu a {
+                padding: 8px 14px;
+                font-size: 1rem;
+            }
+
+            .admin-login-btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+
+            .hero-slider {
+                height: 460px;
+                margin: 24px 0;
+            }
+
+            .slide h2 {
+                font-size: 2.4rem;
+            }
+
+            .slide p {
+                font-size: 1.15rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 22px;
+            }
+
+            .product-image {
+                height: 210px;
+            }
+
+            .product-title {
+                font-size: 1.15rem;
+            }
+
+            .product-specs {
+                display: block;
+                font-size: .95rem;
+            }
+
+            .categories {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 18px;
+            }
+
+            .category-icon {
+                font-size: 2.6rem;
+            }
+
+            footer .footer-content {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 26px;
+            }
+
+            .admin-form-row {
+                flex-direction: row;
+            }
+
+            .admin-actions {
+                flex-direction: row;
+            }
+
+            .product-actions {
+                flex-direction: row;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .logo h1 {
+                font-size: 1.1rem;
+            }
+
+            .admin-login-btn {
+                font-size: 0.7rem;
+                padding: 6px 10px;
+            }
+
+            .slide {
+                padding: 0 16px;
+            }
+
+            .slide h2 {
+                font-size: 1.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.4rem;
+            }
+
+            .filter-section>div {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-tabs {
+                overflow-x: auto;
+                white-space: nowrap;
+                flex-wrap: nowrap;
+            }
+
+            .products-tabs {
+                flex-wrap: wrap;
+            }
+
+            .product-tab {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <img src="https://i.postimg.cc/T2mvy1Yq/White-and-Black-Phone-Store-Business-Logo-512-X-512-Px-2-Edited.png"
+                        alt="لوگو" />
+                    <h1>حیات دبی استور</h1>
+                </div>
+                <div class="nav-wrap">
+                    <nav aria-label="اصلی">
+                        <ul class="nav-menu" id="nav-menu">
+                            <li><a href="#home">صفحه اصلی</a></li>
+                            <li><a href="#products">محصولات</a></li>
+                            <li><a href="#categories">دسته‌بندی‌ها</a></li>
+                            <li><a href="#contact">تماس با ما</a></li>
+                            <li><a href="#about">درباره ما</a></li>
+                        </ul>
+                    </nav>
+                    <button class="admin-login-btn" onclick="openAdminPanel()">
+                        <i class="fas fa-user-shield"></i> ورود ادمین
+                    </button>
+                    <button class="hamburger" id="hamburger" aria-label="بازکردن منو"><i
+                            class="fa-solid fa-bars"></i></button>
+                    <a href="#" class="icon-btn" id="search-btn" aria-label="جستجو"><i class="fas fa-search"></i></a>
+                    <a href="#" class="icon-btn" id="user-btn" aria-label="حساب"><i class="fas fa-user"></i></a>
+                    <a href="#" class="icon-btn" id="cart-btn" aria-label="سبد خرید">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <div class="container">
+                <ul>
+                    <li><a href="#home" class="mobile-link">صفحه اصلی</a></li>
+                    <li><a href="#products" class="mobile-link">محصولات</a></li>
+                    <li><a href="#categories" class="mobile-link">دسته‌بندی‌ها</a></li>
+                    <li><a href="#contact" class="mobile-link">تماس با ما</a></li>
+                    <li><a href="#about" class="mobile-link">درباره ما</a></li>
+                    <li><a href="#" class="mobile-link" onclick="openAdminPanel()">ورود ادمین</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Modal -->
+    <div class="modal-backdrop" id="search-modal" aria-hidden="true">
+        <div class="search-container" role="dialog" aria-modal="true">
+            <div class="search-header">
+                <h2 style="margin:0; font-size: 1.2rem;">جستجوی محصولات</h2>
+                <span class="close-btn" id="close-search" aria-label="بستن">&times;</span>
+            </div>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="نام محصول، برند یا مدل را جستجو کنید..." />
+                <button id="search-go"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <aside class="cart-modal" id="cart-modal" aria-hidden="true">
+        <div class="cart-header">
+            <h2 style="margin:0; font-size: 1.2rem;">سبد خرید شما</h2>
+            <span class="close-btn" id="close-cart" aria-label="بستن">&times;</span>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-cart-message" id="empty-cart">سبد خرید شما خالی است</p>
+        </div>
+        <div class="cart-total">
+            <div class="row"><span>جمع کل:</span><strong id="total-amount">0 AFN</strong></div>
+            <div class="row" style="gap:10px">
+                <button class="btn block" id="checkout-btn"><i class="fa-solid fa-credit-card"></i> تکمیل فرآیند
+                    خرید</button>
+            </div>
+        </div>
+    </aside>
+
+    <main id="home">
+        <div class="container">
+            <!-- Hero Slider -->
+            <section class="hero-slider" aria-label="اسلایدر">
+                <div class="slide" id="hero-slide"
+                    style="background-image: url('https://www.apple.com/v/iphone/home/cd/images/overview/welcome/us/welcome_startframe__bqlrw3voffaq_large_2x.jpg');">
+                    <div class="slide-content">
+                        <h2 id="slide-title">جدیدترین موبایل های هوشمند</h2>
+                        <p id="slide-desc">با بهترین قیمت و کیفیت در حیات دبی استور</p>
+                        <a href="#products" class="btn"><i class="fas fa-shopping-bag"></i> خرید آنلاین</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Tabs -->
+            <section id="products">
+                <div class="section-title">
+                    <h2>محصولات ما</h2>
+                </div>
+
+                <div class="products-tabs">
+                    <div class="product-tab active" data-tab="mobiles">موبایل ها</div>
+                    <div class="product-tab" data-tab="accessories">لوازم جانبی</div>
+                </div>
+
+                <!-- Mobile Phones Section -->
+                <div class="products-section active" id="mobiles-section">
+                    <!-- Filter Section for Mobiles -->
+                    <section class="filter-section">
+                        <h3 class="filter-title">فیلتر محصولات موبایل</h3>
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                            <div class="filter-group">
+                                <label for="brand-filter">برند</label>
+                                <select id="brand-filter">
+                                    <option value="">همه برندها</option>
+                                    <option value="samsung">سامسونگ</option>
+                                    <option value="apple">آيفون</option>
+                                    <option value="xiaomi">شیائومی</option>
+                                    <option value="huawei">هواوی</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="sort">مرتب‌ سازی</label>
+                                <select id="sort">
+                                    <option value="default">پیش‌فرض</option>
+                                    <option value="name">نام محصول</option>
+                                </select>
+                            </div>
+                            <div class="filter-group" style="display: flex; align-items: flex-end;">
+                                <button class="btn" id="apply-filters"><i class="fas fa-filter"></i> اعمال
+                                    فیلترها</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Mobile Products Grid -->
+                    <div class="products-grid" id="mobiles-grid"></div>
+                </div>
+
+                <!-- Accessories Section -->
+                <div class="products-section" id="accessories-section">
+                    <!-- Filter Section for Accessories -->
+                    <section class="filter-section">
+                        <h3 class="filter-title">فیلتر لوازم جانبی</h3>
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                            <div class="filter-group">
+                                <label for="accessory-category-filter">دسته‌بندی</label>
+                                <select id="accessory-category-filter">
+                                    <option value="">همه دسته‌بندی‌ها</option>
+                                    <option value="headphone">هدفون و هندزفری</option>
+                                    <option value="charger">شارژر و کیبل</option>
+                                    <option value="protection">ضدضربه و محافظ</option>
+                                    <option value="other">سایر</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="accessory-sort">مرتب‌سازی</label>
+                                <select id="accessory-sort">
+                                    <option value="default">پیش‌فرض</option>
+                                    <option value="name">نام محصول</option>
+                                </select>
+                            </div>
+                            <div class="filter-group" style="display: flex; align-items: flex-end;">
+                                <button class="btn" id="apply-accessory-filters"><i class="fas fa-filter"></i> اعمال
+                                    فیلترها</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Accessories Products Grid -->
+                    <div class="products-grid" id="accessories-grid"></div>
+                </div>
+            </section>
+
+            <!-- Categories -->
+            <section id="categories">
+                <div class="section-title">
+                    <h2>دسته‌بندی‌ها</h2>
+                </div>
+                <div class="categories">
+                    <div class="category-card">
+                        <div class="category-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                        <h3>گوشی‌های هوشمند</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon"><i class="fa-solid fa-headphones"></i></div>
+                        <h3>هدفون و هندزفری</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon"><i class="fa-solid fa-charging-station"></i></div>
+                        <h3>شارژر و کیبل</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>گارد و محافظ</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Checkout Form -->
+            <section class="checkout-form" id="checkout-form">
+                <h2 style="margin-top:0">تکمیل اطلاعات خرید</h2>
+                <form id="checkout-form-data">
+                    <div class="form-group">
+                        <label for="name">نام کامل</label>
+                        <input type="text" id="name" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">شماره تماس</label>
+                        <input type="tel" id="phone" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="address">آدرس</label>
+                        <textarea id="address" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="payment">روش پرداخت</label>
+                        <select id="payment" required>
+                            <option value="">انتخاب کنید</option>
+                            <option value="cash">پرداخت نقدی</option>
+                            <option value="online">پرداخت آنلاین</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn"><i class="fa-solid fa-check"></i> ثبت و پرداخت</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>درباره حیات دبی استور</h3>
+                    <p>ما با بیش از 10 سال سابقه در زمینه فروش موبایل و لوازم جانبی، معتبرترین فروشگاه در مزارشریف هستیم
+                        که بهترین برندها را با گارانتی معتبر ارائه می‌دهیم.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>لینک‌های سریع</h3>
+                    <ul>
+                        <li><i class="fas fa-chevron-left"></i><a href="#home">صفحه اصلی</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#products">محصولات</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#categories">دسته‌بندی‌ها</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#contact">تماس با ما</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#about">درباره ما</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>تماس با ما</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> مزارشریف، جوار دروازه شمال کفایت مارکیت</li>
+                        <li><i class="fas fa-phone"></i> تلفن: 0799565272</li>
+                        <li><i class="fas fa-envelope"></i> ایمیل: hayat.dubaiistore@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> ساعت کاری: 7 صبح الی 8 شب</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>شبکه‌های اجتماعی</h3>
+                    <p>ما را دنبال کنید تا از جدیدترین محصولات و تخفیف‌ها باخبر شوید.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="https://wa.me/93799565272"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p class="text-3d">کلیه حقوق این وبسایت متعلق به حیات دبی استور می‌باشد © ۱۴۰۳</p>
+                <p class="text-3d"> طراح و دیزاین   <a href="https://ehsanjawid1.github.io/ehsan/" target="_blank"
+                        class="link-3d">محمد احسان جاوید</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- پنل ادمین -->
+    <div id="adminPanel">
+        <h2>پنل مدیریت حیات دبی استور</h2>
+        <button onclick="closeAdminPanel()" class="btn secondary">بستن پنل</button>
+        <button onclick="exportHTML()" class="btn">دریافت خروجی HTML</button>
+
+        <div class="admin-tabs">
+            <div class="admin-tab active" data-tab="dashboard">داشبورد</div>
+            <div class="admin-tab" data-tab="slider">اسلایدر</div>
+            <div class="admin-tab" data-tab="products">محصولات موبایل</div>
+            <div class="admin-tab" data-tab="accessories">لوازم جانبی</div>
+            <div class="admin-tab" data-tab="categories">دسته‌بندی</div>
+            <div class="admin-tab" data-tab="orders">سفارشات</div>
+            <div class="admin-tab" data-tab="settings">تنظیمات</div>
+        </div>
+
+        <!-- بخش داشبورد -->
+        <div class="admin-section active" id="dashboard-section">
+            <h3>داشبورد مدیریت</h3>
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0;">
+                <div style="background: #2d2d2d; padding: 16px; border-radius: 8px; text-align: center; border: 1px solid #444;">
+                    <h4 style="margin: 0 0 8px; font-size: 0.9rem; color: white;">تعداد محصولات</h4>
+                    <p style="font-size: 20px; font-weight: bold; margin: 0; color: white;" id="dashboard-products-count">0
+                    </p>
+                </div>
+                <div style="background: #2d2d2d; padding: 16px; border-radius: 8px; text-align: center; border: 1px solid #444;">
+                    <h4 style="margin: 0 0 8px; font-size: 0.9rem; color: white;">سفارشات امروز</h4>
+                    <p style="font-size: 20px; font-weight: bold; margin: 0; color: white;" id="dashboard-orders-today">0</p>
+                </div>
+                <div style="background: #2d2d2d; padding: 16px; border-radius: 8px; text-align: center; border: 1px solid #444;">
+                    <h4 style="margin: 0 0 8px; font-size: 0.9rem; color: white;">تعداد کاربران</h4>
+                    <p style="font-size: 20px; font-weight: bold; margin: 0; color: white;" id="dashboard-users">0</p>
+                </div>
+                <div style="background: #2d2d2d; padding: 16px; border-radius: 8px; text-align: center; border: 1px solid #444;">
+                    <h4 style="margin: 0 0 8px; font-size: 0.9rem; color: white;">موجودی کم</h4>
+                    <p style="font-size: 20px; font-weight: bold; margin: 0; color: white;" id="dashboard-low-stock">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش مدیریت اسلایدر -->
+        <div class="admin-section" id="slider-section">
+            <h3>مدیریت اسلایدر</h3>
+            <div class="admin-form">
+                <h4>افزودن اسلاید جدید</h4>
+                <div class="admin-form-row">
+                    <div>
+                        <label>عنوان:</label>
+                        <input type="text" id="admin-slide-title" />
+                    </div>
+                    <div>
+                        <label>توضیح:</label>
+                        <input type="text" id="admin-slide-desc" />
+                    </div>
+                </div>
+                <div class="admin-form-row">
+                    <div>
+                        <label>تصویر (URL):</label>
+                        <input type="url" id="admin-slide-image" />
+                    </div>
+                    <div>
+                        <label>لینک دکمه (اختیاری):</label>
+                        <input type="text" id="admin-slide-link" />
+                    </div>
+                </div>
+                <button class="btn" onclick="addSlide()">افزودن اسلاید</button>
+            </div>
+
+            <h4>اسلایدهای موجود</h4>
+            <div style="overflow-x: auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>تصویر</th>
+                            <th>عنوان</th>
+                            <th>توضیح</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-slides-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- بخش مدیریت محصولات موبایل -->
+        <div class="admin-section" id="products-section">
+            <h3>مدیریت محصولات موبایل</h3>
+            <div class="admin-form">
+                <h4>افزودن محصول جدید</h4>
+                <div class="admin-form-row">
+                    <div>
+                        <label>نام محصول:</label>
+                        <input type="text" id="admin-product-name" />
+                    </div>
+                    <div>
+                        <label>برند:</label>
+                        <select id="admin-product-brand">
+                            <option value="samsung">سامسونگ</option>
+                            <option value="apple">اپل</option>
+                            <option value="xiaomi">شیائومی</option>
+                            <option value="huawei">هواوی</option>
+                            <option value="other">سایر</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin-form-row">
+                    <div>
+                        <label>قیمت (AFN):</label>
+                        <input type="number" id="admin-product-price-afn" />
+                    </div>
+                    <div>
+                        <label>قیمت (USD):</label>
+                        <input type="number" id="admin-product-price-usd" />
+                    </div>
+                </div>
+                <div class="admin-form-row">
+                    <div>
+                        <label>تصویر (URL):</label>
+                        <input type="url" id="admin-product-image" />
+                    </div>
+                    <div>
+                        <label>موجودی:</label>
+                        <input type="number" id="admin-product-stock" value="10" />
+                    </div>
+                </div>
+                <div class="admin-form-row">
+                    <div>
+                        <label>برچسب (اختیاری):</label>
+                        <input type="text" id="admin-product-badge" placeholder="جدید، پرفروش و..." />
+                    </div>
+                    <div>
+                        <label>دسته‌بندی:</label>
+                        <select id="admin-product-category">
+                            <option value="mobile">گوشی هوشمند</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin-form-row">
+                    <div style="flex: 2;">
+                        <label>ویژگی‌ها (با کاما جدا کنید):</label>
+                        <textarea id="admin-product-specs" rows="3"></textarea>
+                    </div>
+                </div>
+                <button class="btn" onclick="addProduct()">افزودن محصول</button>
+            </div>
+
+            <h4>محصولات موجود</h4>
+            <div style="overflow-x: auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>تصویر</th>
+                            <th>نام</th>
+                            <th>قیمت</th>
+                            <th>موجودی</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-products-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- بخش مدیریت لوازم جانبی -->
+        <div class="admin-section" id="accessories-section">
+            <h3>مدیریت لوازم جانبی</h3>
+            <div class="admin-form">
+                <h4>افزودن لوازم جانبی جدید</h4>
+                <div class="admin-form-row">
+                    <div>
+                        <label>نام محصول:</label>
+                        <input type="text" id="admin-accessory-name" />
+                    </div>
+                    <div>
+                        <label>دسته‌بندی:</label>
+                        <select id="admin-accessory-category">
+                            <option value="headphone">هدفون و هندزفری</option>
+                            <option value="charger">شارژر و کابل</option>
+                            <option value="protection">گارد و محافظ</option>
+                            <option value="other">سایر</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin-form-row">
+                    <div>
+                        <label>قیمت (AFN):</label>
+                        <input type="number" id="admin-accessory-price-afn" />
+                    </div>
+                    <div>
+                        <label>قیمت (USD):</label>
+                        <input type="number" id="admin-accessory-price-usd" />
+                    </div>
+                </div>
+                <div class="admin-form-row">
+                    <div>
+                        <label>تصویر (URL):</label>
+                        <input type="url" id="admin-accessory-image" />
+                    </div>
+                    <div>
+                        <label>موجودی:</label>
+                        <input type="number" id="admin-accessory-stock" value="10" />
+                    </div>
+                </div>
+                <div class="admin-form-row">
+                    <div>
+                        <label>برچسب (اختیاری):</label>
+                        <input type="text" id="admin-accessory-badge" placeholder="جدید، پرفروش و..." />
+                    </div>
+                </div>
+                <div class="admin-form-row">
+                    <div style="flex: 2;">
+                        <label>ویژگی‌ها (با کاما جدا کنید):</label>
+                        <textarea id="admin-accessory-specs" rows="3"></textarea>
+                    </div>
+                </div>
+                <button class="btn" onclick="addAccessory()">افزودن لوازم جانبی</button>
+            </div>
+
+            <h4>لوازم جانبی موجود</h4>
+            <div style="overflow-x: auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>تصویر</th>
+                            <th>نام</th>
+                            <th>دسته‌بندی</th>
+                            <th>قیمت</th>
+                            <th>موجودی</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-accessories-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- بخش مدیریت دسته‌بندی‌ها -->
+        <div class="admin-section" id="categories-section">
+            <h3>مدیریت دسته‌بندی‌ها</h3>
+            <div class="admin-form">
+                <h4>افزودن دسته‌بندی جدید</h4>
+                <div class="admin-form-row">
+                    <div>
+                        <label>نام دسته‌بندی:</label>
+                        <input type="text" id="admin-category-name" />
+                    </div>
+                    <div>
+                        <label>آیکون (کلاس FontAwesome):</label>
+                        <input type="text" id="admin-category-icon" placeholder="fa-mobile-screen" />
+                    </div>
+                </div>
+                <button class="btn" onclick="addCategory()">افزودن دسته‌بندی</button>
+            </div>
+
+            <h4>دسته‌بندی‌های موجود</h4>
+            <div style="overflow-x: auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>آیکون</th>
+                            <th>نام</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-categories-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- بخش مدیریت سفارشات -->
+        <div class="admin-section" id="orders-section">
+            <h3>مدیریت سفارشات</h3>
+
+            <div style="margin: 16px 0;">
+                <label>فیلتر بر اساس وضعیت:</label>
+                <select id="order-status-filter" onchange="filterOrders()">
+                    <option value="all">همه سفارشات</option>
+                    <option value="pending">در انتظار پرداخت</option>
+                    <option value="processing">در حال پردازش</option>
+                    <option value="completed">تکمیل شده</option>
+                    <option value="cancelled">لغو شده</option>
+                </select>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>شماره سفارش</th>
+                            <th>مشتری</th>
+                            <th>تاریخ</th>
+                            <th>مبلغ</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-orders-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- بخش تنظیمات -->
+        <div class="admin-section" id="settings-section">
+            <h3>تنظیمات سیستم</h3>
+
+            <div class="admin-form">
+                <h4>تنظیمات عمومی</h4>
+                <div class="admin-form-row">
+                    <div>
+                        <label>نام فروشگاه:</label>
+                        <input type="text" id="admin-store-name" value="حیات دبی استور" />
+                    </div>
+                    <div>
+                        <label>شماره تماس:</label>
+                        <input type="text" id="admin-store-phone" value="0799565272" />
+                    </div>
+                </div>
+                <div class="admin-form-row">
+                    <div>
+                        <label>آدرس:</label>
+                        <textarea id="admin-store-address"
+                            rows="2">مزارشریف، جوار دروازه شمال کفایت مارکیت</textarea>
+                    </div>
+                </div>
+                <div class="admin-form-row">
+                    <div>
+                        <label>ایمیل:</label>
+                        <input type="email" id="admin-store-email" value="hayat.dubaiistore@gmail.com" />
+                    </div>
+                    <div>
+                        <label>ساعات کاری:</label>
+                        <input type="text" id="admin-store-hours" value="7 صبح تا 8 شب" />
+                    </div>
+                </div>
+                <button class="btn" onclick="saveSettings()">ذخیره تنظیمات</button>
+            </div>
+
+            <div class="admin-form">
+                <h4>تنظیمات ادمین</h4>
+                <div class="admin-form-row">
+                    <div>
+                        <label>رمز عبور جدید:</label>
+                        <input type="password" id="admin-new-password" />
+                    </div>
+                    <div>
+                        <label>تکرار رمز عبور:</label>
+                        <input type="password" id="admin-confirm-password" />
+                    </div>
+                </div>
+                <button class="btn" onclick="changePassword()">تغییر رمز عبور</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ====== Data (Products & Slider) ======
+        let products = [
+            {
+                id: 1,
+                name: "سامسونگ گلکسی S22 اولترا",
+                price_afn: 25990,
+                price_usd: 320,
+                image: "https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&w=800&q=80",
+                specs: ["پردازنده Snapdragon 8 Gen 2", "حافظه 12GB RAM", "ذخیره سازی 512GB", "دوربین 200MP + 10MP + 12MP"],
+                badge: "جدید",
+                brand: "samsung",
+                stock: 15,
+                category: "mobile"
+            },
+            {
+                id: 2,
+                name: "آیفون 14 پرو مکس",
+                price_afn: 36500,
+                price_usd: 450,
+                image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=800&q=80",
+                specs: ["پردازنده A16 Bionic", "حافظه 6GB RAM", "ذخیره سازی 1TB", "دوربین 48MP + 12MP + 12MP"],
+                badge: "پرفروش",
+                brand: "apple",
+                stock: 8,
+                category: "mobile"
+            }
+        ];
+
+        let accessories = [
+            {
+                id: 101,
+                name: "هدفون بی‌سیم سامسونگ",
+                price_afn: 1200,
+                price_usd: 15,
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+                specs: ["بلوتوث 5.0", "باتری 20 ساعته", "میکروفون داخلی", "طراحی ارگونومیک"],
+                badge: "پرفروش",
+                category: "headphone",
+                stock: 25
+            }
+        ];
+
+        const slides = [
+            {
+                id: 1,
+                image: "https://images.unsplash.com/photo-1598327105854-c8674faddf74?auto=format&fit=crop&w=1350&q=80",
+                title: "جدیدترین گوشی‌های هوشمند",
+                description: "با بهترین قیمت و کیفیت در حیات دبی استور",
+                link: "#products"
+            }
+        ];
+
+        let categories = [
+            { id: 1, name: "گوشی‌های هوشمند", icon: "fa-mobile-screen" },
+            { id: 2, name: "هدفون و هندزفری", icon: "fa-headphones" },
+            { id: 3, name: "شارژر و کابل", icon: "fa-charging-station" },
+            { id: 4, name: "گارد و محافظ", icon: "fa-shield-halved" }
+        ];
+
+        let orders = [
+            { id: 1001, customer: "احمد محمدی", date: "1403/02/15", amount: 25990, status: "completed" }
+        ];
+
+        // ====== Helpers ======
+        const AFG = new Intl.NumberFormat('fa-AF', { maximumFractionDigits: 0 });
+        const toAFN = (v) => `${AFG.format(v)} AFN`;
+
+        // ====== Elements ======
+        const mobilesGrid = document.getElementById('mobiles-grid');
+        const accessoriesGrid = document.getElementById('accessories-grid');
+        const cartModal = document.getElementById('cart-modal');
+        const cartItemsEl = document.getElementById('cart-items');
+        const emptyCartMsg = document.getElementById('empty-cart');
+        const totalAmountEl = document.getElementById('total-amount');
+        const cartBtn = document.getElementById('cart-btn');
+        const closeCart = document.getElementById('close-cart');
+        const searchBtn = document.getElementById('search-btn');
+        const searchModal = document.getElementById('search-modal');
+        const closeSearch = document.getElementById('close-search');
+        const searchInput = document.getElementById('search-input');
+        const searchGo = document.getElementById('search-go');
+        const searchResults = document.getElementById('search-results');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const checkoutForm = document.getElementById('checkout-form');
+        const checkoutFormData = document.getElementById('checkout-form-data');
+        const cartCountEl = document.getElementById('cart-count');
+        const heroSlide = document.getElementById('hero-slide');
+        const slideTitle = document.getElementById('slide-title');
+        const slideDesc = document.getElementById('slide-desc');
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const brandFilter = document.getElementById('brand-filter');
+        const sortSelect = document.getElementById('sort');
+        const applyFilters = document.getElementById('apply-filters');
+        const accessoryCategoryFilter = document.getElementById('accessory-category-filter');
+        const accessorySortSelect = document.getElementById('accessory-sort');
+        const applyAccessoryFilters = document.getElementById('apply-accessory-filters');
+        const productTabs = document.querySelectorAll('.product-tab');
+        const productSections = document.querySelectorAll('.products-section');
+
+        // ====== State (with localStorage) ======
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        let ADMIN_PASSWORD = localStorage.getItem('hayatAdminPassword') || "admin123";
+
+        function saveCart() { localStorage.setItem('cart', JSON.stringify(cart)); }
+        function saveProducts() { localStorage.setItem('hayatProducts', JSON.stringify(products)); }
+        function saveAccessories() { localStorage.setItem('hayatAccessories', JSON.stringify(accessories)); }
+        function saveSlides() { localStorage.setItem('hayatSlides', JSON.stringify(slides)); }
+        function saveCategories() { localStorage.setItem('hayatCategories', JSON.stringify(categories)); }
+        function saveOrders() { localStorage.setItem('hayatOrders', JSON.stringify(orders)); }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((s, it) => s + it.quantity, 0);
+            cartCountEl.textContent = totalItems;
+        }
+
+        // ====== Render Products ======
+        function renderProducts(list, gridElement) {
+            gridElement.innerHTML = '';
+            if (list.length === 0) {
+                gridElement.innerHTML = '<p style="text-align:center; grid-column:1/-1; padding:40px; color:var(--gray)">محصولی یافت نشد</p>';
+                return;
+            }
+            list.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+            ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+            <div class="product-image" style="background-image:url('${p.image}')"></div>
+            <div class="product-info">
+            <h3 class="product-title">${p.name}</h3>
+            <ul class="product-specs">
+                ${p.specs.map(s => `<li><i class='fas fa-circle-info'></i> ${s}</li>`).join('')}
+            </ul>
+            <div class="price-info">
+                لطف کنید برای دانستن قیمت ها از مینو واتساپ ما  استفاده کنید             </div>
+            <div class="product-actions">
+                <a href="https://wa.me/93799565272?text=سلام، در مورد ${encodeURIComponent(p.name)} اطلاعات می‌خواستم" class="btn whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i>  قیمت
+                </a>
+                <button class="btn secondary details" data-id="${p.id}" data-type="${p.category ? 'mobile' : 'accessory'}"><i class="fa-solid fa-circle-info"></i> جزئیات</button>
+            </div>
+            </div>`;
+                gridElement.appendChild(card);
+            });
+
+            document.querySelectorAll('.details').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    const type = btn.dataset.type;
+                    const item = type === 'mobile' ?
+                        products.find(x => x.id === id) :
+                        accessories.find(x => x.id === id);
+                    alert(`${item.name}\n\nویژگی‌ها:\n- ${item.specs.join('\n- ')}\n\nبرای اطلاع از قیمت و خرید، از طریق واتساپ با ما تماس بگیرید:\n0799565272`);
+                });
+            });
+        }
+
+        // ====== Filter Products ======
+        function filterProducts() {
+            const brand = brandFilter.value;
+            const sortBy = sortSelect.value;
+
+            let filtered = products.filter(p => {
+                const brandMatch = !brand || p.brand === brand;
+                return brandMatch;
+            });
+
+            switch (sortBy) {
+                case 'name':
+                    filtered.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+            }
+
+            renderProducts(filtered, mobilesGrid);
+        }
+
+        function filterAccessories() {
+            const category = accessoryCategoryFilter.value;
+            const sortBy = accessorySortSelect.value;
+
+            let filtered = accessories.filter(a => {
+                const categoryMatch = !category || a.category === category;
+                return categoryMatch;
+            });
+
+            switch (sortBy) {
+                case 'name':
+                    filtered.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+            }
+
+            renderProducts(filtered, accessoriesGrid);
+        }
+
+        // ====== Cart Logic ======
+        function addToCart(id, type) {
+            let item;
+            if (type === 'mobile') {
+                item = products.find(x => x.id === id);
+            } else {
+                item = accessories.find(x => x.id === id);
+            }
+
+            if (!item || item.stock < 1) return;
+            const exist = cart.find(it => it.id === id && it.type === type);
+            if (exist) {
+                if (exist.quantity >= item.stock) {
+                    alert(`موجودی این محصول تنها ${item.stock} عدد است`);
+                    return;
+                }
+                exist.quantity += 1;
+            }
+            else {
+                cart.push({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price_afn,
+                    image: item.image,
+                    quantity: 1,
+                    type: type
+                });
+            }
+            saveCart();
+            renderCart();
+            updateCartCount();
+        }
+
+        function changeQty(id, type, delta) {
+            const idx = cart.findIndex(it => it.id === id && it.type === type);
+            if (idx === -1) return;
+
+            let item;
+            if (type === 'mobile') {
+                item = products.find(x => x.id === id);
+            } else {
+                item = accessories.find(x => x.id === id);
+            }
+
+            if (delta > 0 && cart[idx].quantity >= item.stock) {
+                alert(`موجودی این محصول تنها ${item.stock} عدد است`);
+                return;
+            }
+            cart[idx].quantity += delta;
+            if (cart[idx].quantity <= 0) { cart.splice(idx, 1); }
+            saveCart();
+            renderCart();
+            updateCartCount();
+        }
+
+        function removeFromCart(id, type) {
+            cart = cart.filter(it => it.id !== id || it.type !== type);
+            saveCart();
+            renderCart();
+            updateCartCount();
+        }
+
+        function renderCart() {
+            cartItemsEl.innerHTML = '';
+            if (cart.length === 0) {
+                emptyCartMsg.style.display = 'block';
+                totalAmountEl.textContent = toAFN(0);
+                cartItemsEl.appendChild(emptyCartMsg);
+                return;
+            }
+            emptyCartMsg.style.display = 'none';
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                const row = document.createElement('div');
+                row.className = 'cart-item';
+                row.innerHTML = `
+            <img src="${item.image}" alt="${item.name}" />
+            <div>
+            <h4 style="margin:0 0 6px">${item.name}</h4>
+            <div class="item-price" style="color:#475569; font-weight:700">${toAFN(item.price)}</div>
+            <div class="item-quantity" style="margin-top:8px">
+                <button class="quantity-btn minus" aria-label="کاهش" data-id="${item.id}" data-type="${item.type}">-</button>
+                <span>${item.quantity}</span>
+                <button class="quantity-btn plus" aria-label="افزایش" data-id="${item.id}" data-type="${item.type}">+</button>
+            </div>
+        </div>
+            <button class="remove-item" aria-label="حذف" data-id="${item.id}" data-type="${item.type}"><i class="fas fa-trash"></i></button>`;
+                row.querySelector('.minus').addEventListener('click', (e) => {
+                    const id = parseInt(e.target.dataset.id);
+                    const type = e.target.dataset.type;
+                    changeQty(id, type, -1);
+                });
+                row.querySelector('.plus').addEventListener('click', (e) => {
+                    const id = parseInt(e.target.dataset.id);
+                    const type = e.target.dataset.type;
+                    changeQty(id, type, +1);
+                });
+                row.querySelector('.remove-item').addEventListener('click', (e) => {
+                    const id = parseInt(e.target.dataset.id);
+                    const type = e.target.dataset.type;
+                    removeFromCart(id, type);
+                });
+                cartItemsEl.appendChild(row);
+            });
+            totalAmountEl.textContent = toAFN(total);
+        }
+
+        // ====== Search ======
+        function openSearch() { searchModal.classList.add('active'); searchInput.focus(); }
+        function closeSearchModal() { searchModal.classList.remove('active'); }
+
+        function performSearch() {
+            const q = searchInput.value.trim();
+            const mobileResults = products.filter(p => p.name.includes(q) || p.specs.some(s => s.includes(q)));
+            const accessoryResults = accessories.filter(a => a.name.includes(q) || a.specs.some(s => s.includes(q)));
+            const results = [...mobileResults, ...accessoryResults];
+            renderSearchResults(results, q);
+        }
+
+        function renderSearchResults(list, q) {
+            searchResults.innerHTML = '';
+            if (!q) { searchResults.innerHTML = '<p class="mini">برای جستجو نام محصول یا مشخصات را تایپ کنید…</p>'; return; }
+            if (list.length === 0) { searchResults.innerHTML = '<p class="mini">موردی یافت نشد.</p>'; return; }
+            list.forEach(item => {
+                const type = item.category === 'mobile' ? 'mobile' : 'accessory';
+                const itemEl = document.createElement('div');
+                itemEl.className = 'search-item';
+                itemEl.innerHTML = `
+            <img src="${item.image}" alt="${item.name}" />
+            <div>
+            <h4>${item.name}</h4>
+            <div class="mini">${item.specs.slice(0, 2).join(' • ')}</div>
+            </div>
+            <a href="https://wa.me/93799565272?text=سلام، در مورد ${encodeURIComponent(item.name)} اطلاعات می‌خواستم" class="btn whatsapp" target="_blank" style="font-size: 0.8rem; padding: 8px 12px;">
+                <i class="fab fa-whatsapp"></i> استعلام
+            </a>`;
+                searchResults.appendChild(itemEl);
+            });
+        }
+
+        // ====== Slider ======
+        let currentSlide = 0;
+        function changeSlide() {
+            if (slides.length === 0) return;
+            currentSlide = (currentSlide + 1) % slides.length;
+            const s = slides[currentSlide];
+            heroSlide.style.opacity = 0;
+            setTimeout(() => {
+                heroSlide.style.backgroundImage = `url('${s.image}')`;
+                slideTitle.textContent = s.title;
+                slideDesc.textContent = s.description;
+                heroSlide.style.opacity = 1;
+            }, 300);
+        }
+
+        // ====== Admin Panel Functions ======
+        function openAdminPanel() {
+            const pass = prompt("لطفاً رمز عبور ادمین را وارد کنید:");
+            if (pass !== ADMIN_PASSWORD) {
+                alert("رمز عبور اشتباه است.");
+                return;
+            }
+            document.getElementById('adminPanel').style.display = 'flex';
+            loadAdminData();
+            updateDashboard();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+
+        function loadAdminData() {
+            renderAdminSlides();
+            renderAdminProducts();
+            renderAdminAccessories();
+            renderAdminCategories();
+            renderAdminOrders();
+        }
+
+        function updateDashboard() {
+            document.getElementById('dashboard-products-count').textContent = products.length + accessories.length;
+            document.getElementById('dashboard-orders-today').textContent = orders.filter(o => o.date === getTodayDate()).length;
+            document.getElementById('dashboard-users').textContent = Math.floor(Math.random() * 100) + 50;
+            const lowStockProducts = products.filter(p => p.stock < 5).length;
+            const lowStockAccessories = accessories.filter(a => a.stock < 5).length;
+            document.getElementById('dashboard-low-stock').textContent = lowStockProducts + lowStockAccessories;
+        }
+
+        function getTodayDate() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1;
+            const day = now.getDate();
+            return `${year}/${month < 10 ? '0' + month : month}/${day < 10 ? '0' + day : day}`;
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.admin-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.admin-section').forEach(section => section.classList.remove('active'));
+
+            document.querySelector(`.admin-tab[data-tab="${tabName}"]`).classList.add('active');
+            document.getElementById(`${tabName}-section`).classList.add('active');
+        }
+
+        function renderAdminSlides() {
+            const container = document.getElementById('admin-slides-list');
+            container.innerHTML = '';
+
+            slides.forEach((slide, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><img src="${slide.image}" alt="${slide.title}" style="width: 60px; height: 40px; object-fit: cover;"></td>
+                    <td>${slide.title}</td>
+                    <td>${slide.description}</td>
+                    <td class="admin-actions">
+                        <button class="btn secondary" onclick="editSlide(${index})">ویرایش</button>
+                        <button class="btn" style="background: #dc3545;" onclick="deleteSlide(${index})">حذف</button>
+                    </td>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function renderAdminProducts() {
+            const container = document.getElementById('admin-products-list');
+            container.innerHTML = '';
+
+            products.forEach((product, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><img src="${product.image}" alt="${product.name}" style="width: 50px; height: 50px; object-fit: contain;"></td>
+                    <td>${product.name}</td>
+                    <td>${toAFN(product.price_afn)}</td>
+                    <td class="${product.stock < 5 ? 'stock-low' : ''}">${product.stock}</td>
+                    <td class="admin-actions">
+                        <button class="btn secondary" onclick="editProduct(${index})">ویرایش</button>
+                        <button class="btn" style="background: #dc3545;" onclick="deleteProduct(${index})">حذف</button>
+                    </td>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function renderAdminAccessories() {
+            const container = document.getElementById('admin-accessories-list');
+            container.innerHTML = '';
+
+            accessories.forEach((accessory, index) => {
+                const categoryText = {
+                    'headphone': 'هدفون و هندزفری',
+                    'charger': 'شارژر و کابل',
+                    'protection': 'گارد و محافظ',
+                    'other': 'سایر'
+                }[accessory.category];
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><img src="${accessory.image}" alt="${accessory.name}" style="width: 50px; height: 50px; object-fit: contain;"></td>
+                    <td>${accessory.name}</td>
+                    <td>${categoryText}</td>
+                    <td>${toAFN(accessory.price_afn)}</td>
+                    <td class="${accessory.stock < 5 ? 'stock-low' : ''}">${accessory.stock}</td>
+                    <td class="admin-actions">
+                        <button class="btn secondary" onclick="editAccessory(${index})">ویرایش</button>
+                        <button class="btn" style="background: #dc3545;" onclick="deleteAccessory(${index})">حذف</button>
+                    </td>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function renderAdminCategories() {
+            const container = document.getElementById('admin-categories-list');
+            container.innerHTML = '';
+
+            categories.forEach((category, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><i class="fa-solid ${category.icon}"></i></td>
+                    <td>${category.name}</td>
+                    <td class="admin-actions">
+                        <button class="btn secondary" onclick="editCategory(${index})">ویرایش</button>
+                        <button class="btn" style="background: #dc3545;" onclick="deleteCategory(${index})">حذف</button>
+                    </td>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function renderAdminOrders() {
+            const container = document.getElementById('admin-orders-list');
+            container.innerHTML = '';
+
+            const statusFilter = document.getElementById('order-status-filter').value;
+            const filteredOrders = statusFilter === 'all' ? orders : orders.filter(o => o.status === statusFilter);
+
+            filteredOrders.forEach((order, index) => {
+                const statusClass = `status-${order.status}`;
+                const statusText = {
+                    'pending': 'در انتظار پرداخت',
+                    'processing': 'در حال پردازش',
+                    'completed': 'تکمیل شده',
+                    'cancelled': 'لغو شده'
+                }[order.status];
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>#${order.id}</td>
+                    <td>${order.customer}</td>
+                    <td>${order.date}</td>
+                    <td>${toAFN(order.amount)}</td>
+                    <td><span class="order-status ${statusClass}">${statusText}</span></td>
+                    <td class="admin-actions">
+                        <button class="btn secondary" onclick="viewOrder(${index})">مشاهده</button>
+                        <button class="btn" onclick="updateOrderStatus(${index}, 'processing')">در حال پردازش</button>
+                        <button class="btn" style="background: #28a745;" onclick="updateOrderStatus(${index}, 'completed')">تکمیل شده</button>
+                    </td>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function filterOrders() {
+            renderAdminOrders();
+        }
+
+        function addSlide() {
+            const title = document.getElementById('admin-slide-title').value;
+            const desc = document.getElementById('admin-slide-desc').value;
+            const image = document.getElementById('admin-slide-image').value;
+            const link = document.getElementById('admin-slide-link').value;
+
+            if (!title || !desc || !image) {
+                alert("لطفاً تمام فیلدهای ضروری را پر کنید");
+                return;
+            }
+
+            const newId = slides.length ? Math.max(...slides.map(s => s.id)) + 1 : 1;
+            slides.push({
+                id: newId,
+                title,
+                description: desc,
+                image,
+                link: link || "#"
+            });
+
+            saveSlides();
+            renderAdminSlides();
+            alert("اسلاید جدید با موفقیت اضافه شد");
+        }
+
+        function editSlide(index) {
+            const slide = slides[index];
+            document.getElementById('admin-slide-title').value = slide.title;
+            document.getElementById('admin-slide-desc').value = slide.description;
+            document.getElementById('admin-slide-image').value = slide.image;
+            document.getElementById('admin-slide-link').value = slide.link;
+
+            slides.splice(index, 1);
+            renderAdminSlides();
+        }
+
+        function deleteSlide(index) {
+            if (!confirm("آیا از حذف این اسلاید مطمئن هستید؟")) return;
+            slides.splice(index, 1);
+            saveSlides();
+            renderAdminSlides();
+        }
+
+        function addProduct() {
+            const name = document.getElementById('admin-product-name').value;
+            const brand = document.getElementById('admin-product-brand').value;
+            const price_afn = parseInt(document.getElementById('admin-product-price-afn').value);
+            const price_usd = parseInt(document.getElementById('admin-product-price-usd').value);
+            const image = document.getElementById('admin-product-image').value;
+            const stock = parseInt(document.getElementById('admin-product-stock').value);
+            const badge = document.getElementById('admin-product-badge').value;
+            const specs = document.getElementById('admin-product-specs').value.split(',').map(s => s.trim());
+
+            if (!name || !price_afn || !price_usd || !image || isNaN(stock)) {
+                alert("لطفاً تمام فیلدهای ضروری را پر کنید");
+                return;
+            }
+
+            const newId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+            products.push({
+                id: newId,
+                name,
+                brand,
+                price_afn,
+                price_usd,
+                image,
+                stock,
+                badge: badge || "",
+                category: "mobile",
+                specs
+            });
+
+            saveProducts();
+            renderAdminProducts();
+            renderProducts(products, mobilesGrid);
+            alert("محصول جدید با موفقیت اضافه شد");
+        }
+
+        function editProduct(index) {
+            const product = products[index];
+            document.getElementById('admin-product-name').value = product.name;
+            document.getElementById('admin-product-brand').value = product.brand;
+            document.getElementById('admin-product-price-afn').value = product.price_afn;
+            document.getElementById('admin-product-price-usd').value = product.price_usd;
+            document.getElementById('admin-product-image').value = product.image;
+            document.getElementById('admin-product-stock').value = product.stock;
+            document.getElementById('admin-product-badge').value = product.badge || "";
+            document.getElementById('admin-product-specs').value = product.specs.join(', ');
+
+            products.splice(index, 1);
+            renderAdminProducts();
+            renderProducts(products, mobilesGrid);
+        }
+
+        function deleteProduct(index) {
+            if (!confirm("آیا از حذف این محصول مطمئن هستید؟")) return;
+            products.splice(index, 1);
+            saveProducts();
+            renderAdminProducts();
+            renderProducts(products, mobilesGrid);
+        }
+
+        function addAccessory() {
+            const name = document.getElementById('admin-accessory-name').value;
+            const category = document.getElementById('admin-accessory-category').value;
+            const price_afn = parseInt(document.getElementById('admin-accessory-price-afn').value);
+            const price_usd = parseInt(document.getElementById('admin-accessory-price-usd').value);
+            const image = document.getElementById('admin-accessory-image').value;
+            const stock = parseInt(document.getElementById('admin-accessory-stock').value);
+            const badge = document.getElementById('admin-accessory-badge').value;
+            const specs = document.getElementById('admin-accessory-specs').value.split(',').map(s => s.trim());
+
+            if (!name || !price_afn || !price_usd || !image || isNaN(stock)) {
+                alert("لطفاً تمام فیلدهای ضروری را پر کنید");
+                return;
+            }
+
+            const newId = accessories.length ? Math.max(...accessories.map(a => a.id)) + 1 : 101;
+            accessories.push({
+                id: newId,
+                name,
+                category,
+                price_afn,
+                price_usd,
+                image,
+                stock,
+                badge: badge || "",
+                specs
+            });
+
+            saveAccessories();
+            renderAdminAccessories();
+            renderProducts(accessories, accessoriesGrid);
+            alert("لوازم جانبی جدید با موفقیت اضافه شد");
+        }
+
+        function editAccessory(index) {
+            const accessory = accessories[index];
+            document.getElementById('admin-accessory-name').value = accessory.name;
+            document.getElementById('admin-accessory-category').value = accessory.category;
+            document.getElementById('admin-accessory-price-afn').value = accessory.price_afn;
+            document.getElementById('admin-accessory-price-usd').value = accessory.price_usd;
+            document.getElementById('admin-accessory-image').value = accessory.image;
+            document.getElementById('admin-accessory-stock').value = accessory.stock;
+            document.getElementById('admin-accessory-badge').value = accessory.badge || "";
+            document.getElementById('admin-accessory-specs').value = accessory.specs.join(', ');
+
+            accessories.splice(index, 1);
+            renderAdminAccessories();
+            renderProducts(accessories, accessoriesGrid);
+        }
+
+        function deleteAccessory(index) {
+            if (!confirm("آیا از حذف این لوازم جانبی مطمئن هستید؟")) return;
+            accessories.splice(index, 1);
+            saveAccessories();
+            renderAdminAccessories();
+            renderProducts(accessories, accessoriesGrid);
+        }
+
+        function addCategory() {
+            const name = document.getElementById('admin-category-name').value;
+            const icon = document.getElementById('admin-category-icon').value;
+
+            if (!name || !icon) {
+                alert("لطفاً تمام فیلدهای ضروری را پر کنید");
+                return;
+            }
+
+            const newId = categories.length ? Math.max(...categories.map(c => c.id)) + 1 : 1;
+            categories.push({
+                id: newId,
+                name,
+                icon
+            });
+
+            saveCategories();
+            renderAdminCategories();
+            alert("دسته‌بندی جدید با موفقیت اضافه شد");
+        }
+
+        function editCategory(index) {
+            const category = categories[index];
+            document.getElementById('admin-category-name').value = category.name;
+            document.getElementById('admin-category-icon').value = category.icon;
+
+            categories.splice(index, 1);
+            renderAdminCategories();
+        }
+
+        function deleteCategory(index) {
+            if (!confirm("آیا از حذف این دسته‌بندی مطمئن هستید؟")) return;
+            categories.splice(index, 1);
+            saveCategories();
+            renderAdminCategories();
+        }
+
+        function viewOrder(index) {
+            const order = orders[index];
+            alert(`سفارش #${order.id}\nمشتری: ${order.customer}\nتاریخ: ${order.date}\nمبلغ: ${toAFN(order.amount)}\nوضعیت: ${order.status}`);
+        }
+
+        function updateOrderStatus(index, newStatus) {
+            orders[index].status = newStatus;
+            saveOrders();
+            renderAdminOrders();
+            alert("وضعیت سفارش با موفقیت به روز شد");
+        }
+
+        function saveSettings() {
+            const storeName = document.getElementById('admin-store-name').value;
+            const storePhone = document.getElementById('admin-store-phone').value;
+            const storeAddress = document.getElementById('admin-store-address').value;
+            const storeEmail = document.getElementById('admin-store-email').value;
+            const storeHours = document.getElementById('admin-store-hours').value;
+
+            localStorage.setItem('hayatStoreName', storeName);
+            localStorage.setItem('hayatStorePhone', storePhone);
+            localStorage.setItem('hayatStoreAddress', storeAddress);
+            localStorage.setItem('hayatStoreEmail', storeEmail);
+            localStorage.setItem('hayatStoreHours', storeHours);
+
+            alert("تنظیمات با موفقیت ذخیره شد");
+        }
+
+        function changePassword() {
+            const newPassword = document.getElementById('admin-new-password').value;
+            const confirmPassword = document.getElementById('admin-confirm-password').value;
+
+            if (!newPassword || !confirmPassword) {
+                alert("لطفاً هر دو فیلد رمز عبور را پر کنید");
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                alert("رمزهای عبور وارد شده مطابقت ندارند");
+                return;
+            }
+
+            ADMIN_PASSWORD = newPassword;
+            localStorage.setItem('hayatAdminPassword', newPassword);
+
+            alert("رمز عبور با موفقیت تغییر یافت");
+            document.getElementById('admin-new-password').value = '';
+            document.getElementById('admin-confirm-password').value = '';
+        }
+
+        function exportHTML() {
+            const html = document.documentElement.outerHTML;
+            const blob = new Blob([html], { type: 'text/html' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'hayat-dubai-store.html';
+            a.click();
+        }
+
+        // ====== Events ======
+        cartBtn.addEventListener('click', (e) => { e.preventDefault(); cartModal.classList.add('active'); renderCart(); });
+        closeCart.addEventListener('click', () => cartModal.classList.remove('active'));
+
+        searchBtn.addEventListener('click', (e) => { e.preventDefault(); openSearch(); });
+        closeSearch.addEventListener('click', closeSearchModal);
+        searchGo.addEventListener('click', performSearch);
+        searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); performSearch(); } });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === searchModal) closeSearchModal();
+        });
+
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) { alert('سبد خرید شما خالی است!'); return; }
+            cartModal.classList.remove('active');
+            checkoutForm.classList.add('active');
+            window.scrollTo({ top: checkoutForm.offsetTop - 80, behavior: 'smooth' });
+        });
+
+        checkoutFormData.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const payment = document.getElementById('payment').value;
+
+            const newOrderId = orders.length ? Math.max(...orders.map(o => o.id)) + 1 : 1001;
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            orders.push({
+                id: newOrderId,
+                customer: name,
+                date: getTodayDate(),
+                amount: totalAmount,
+                status: 'pending',
+                items: [...cart],
+                customerInfo: { phone, address, payment }
+            });
+
+            saveOrders();
+
+            cart.forEach(item => {
+                if (item.type === 'mobile') {
+                    const product = products.find(p => p.id === item.id);
+                    if (product) {
+                        product.stock -= item.quantity;
+                    }
+                } else {
+                    const accessory = accessories.find(a => a.id === item.id);
+                    if (accessory) {
+                        accessory.stock -= item.quantity;
+                    }
+                }
+            });
+
+            saveProducts();
+            saveAccessories();
+
+            alert('سفارش شما با موفقیت ثبت شد! به زودی با شما تماس می‌گیریم.');
+            checkoutFormData.reset();
+            cart = [];
+            saveCart();
+            renderCart();
+            updateCartCount();
+            checkoutForm.classList.remove('active');
+        });
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+        });
+        document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
+            mobileMenu.style.display = 'none';
+        }));
+
+        applyFilters.addEventListener('click', filterProducts);
+        applyAccessoryFilters.addEventListener('click', filterAccessories);
+
+        productTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabName = tab.dataset.tab;
+
+                productTabs.forEach(t => t.classList.remove('active'));
+                productSections.forEach(s => s.classList.remove('active'));
+
+                tab.classList.add('active');
+                document.getElementById(`${tabName}-section`).classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                switchTab(tab.dataset.tab);
+            });
+        });
+
+        // ====== Init ======
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedProducts = JSON.parse(localStorage.getItem('hayatProducts'));
+            if (savedProducts) products = savedProducts;
+
+            const savedAccessories = JSON.parse(localStorage.getItem('hayatAccessories'));
+            if (savedAccessories) accessories = savedAccessories;
+
+            const savedSlides = JSON.parse(localStorage.getItem('hayatSlides'));
+            if (savedSlides) slides = savedSlides;
+
+            const savedCategories = JSON.parse(localStorage.getItem('hayatCategories'));
+            if (savedCategories) categories = savedCategories;
+
+            const savedOrders = JSON.parse(localStorage.getItem('hayatOrders'));
+            if (savedOrders) orders = savedOrders;
+
+            const savedPassword = localStorage.getItem('hayatAdminPassword');
+            if (savedPassword) ADMIN_PASSWORD = savedPassword;
+
+            const storeName = localStorage.getItem('hayatStoreName');
+            if (storeName) document.getElementById('admin-store-name').value = storeName;
+
+            const storePhone = localStorage.getItem('hayatStorePhone');
+            if (storePhone) document.getElementById('admin-store-phone').value = storePhone;
+
+            const storeAddress = localStorage.getItem('hayatStoreAddress');
+            if (storeAddress) document.getElementById('admin-store-address').value = storeAddress;
+
+            const storeEmail = localStorage.getItem('hayatStoreEmail');
+            if (storeEmail) document.getElementById('admin-store-email').value = storeEmail;
+
+            const storeHours = localStorage.getItem('hayatStoreHours');
+            if (storeHours) document.getElementById('admin-store-hours').value = storeHours;
+
+            renderProducts(products, mobilesGrid);
+            renderProducts(accessories, accessoriesGrid);
+            renderCart();
+            updateCartCount();
+
+            if (slides.length > 0) {
+                const firstSlide = slides[0];
+                heroSlide.style.backgroundImage = `url('${firstSlide.image}')`;
+                slideTitle.textContent = firstSlide.title;
+                slideDesc.textContent = firstSlide.description;
+                setInterval(changeSlide, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
